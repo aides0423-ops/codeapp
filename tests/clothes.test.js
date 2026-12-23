@@ -1,64 +1,9 @@
-// SPEC.md「どう動けばOKか：服の登録」のテスト。
-// 登録画面を下の枠(iframe)に開き、人と同じように入力・保存して結果を見る。
+// SPEC.md「どう動けばOKか：服の登録」のテスト
 
-const frame = document.getElementById("screen");
-const TEST_DB = "clothes-app-test";
+{
 const WARNING = "同じ名前の服があります。ブランドなどを入れないと見分けにくくなります";
-const tests = [];
-const test = (title, run) => tests.push({ title, run });
-
-// ---- テスト用の道具 ----
-const el = (id) => frame.contentDocument.getElementById(id);
-const text = (id) => el(id).textContent;
 const savedClothes = () => frame.contentWindow.getAllClothes();
-
-function equal(actual, expected, what) {
-  if (actual !== expected) {
-    throw new Error(`${what}：「${expected}」のはずが「${actual}」`);
-  }
-}
-
-async function waitFor(check, what) {
-  const limit = Date.now() + 3000;
-  while (!check()) {
-    if (Date.now() > limit) throw new Error(`時間切れ：${what}`);
-    await new Promise((resolve) => setTimeout(resolve, 20));
-  }
-}
-
-function openScreen() {
-  return new Promise((resolve) => {
-    frame.onload = resolve;
-    frame.src = "../index.html?test";
-  });
-}
-
-function closeScreen() {
-  return new Promise((resolve) => {
-    frame.onload = resolve;
-    frame.src = "about:blank";
-  });
-}
-
-function clearData() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.deleteDatabase(TEST_DB);
-    request.onsuccess = resolve;
-    request.onerror = () => reject(request.error);
-  });
-}
-
-function fill(values) {
-  for (const [id, value] of Object.entries(values)) {
-    el(id).value = value;
-    el(id).dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true }));
-  }
-}
-
-async function saveAndWait() {
-  el("save").click();
-  await waitFor(() => !el("save").disabled, "保存の処理が終わる");
-}
+const test = (title, run) => addTest("index.html", title, run);
 
 function choosePhoto(file, inputId = "photo-file") {
   const box = new DataTransfer();
@@ -182,33 +127,10 @@ test("画面を閉じて開き直しても、保存した服と写真が残っ�
   choosePhoto(await makePhoto(100, 50));
   await saveAndWait();
   await closeScreen();
-  await openScreen();
+  await openScreen("index.html");
   const list = await savedClothes();
   equal(list.length, 1, "残っている数");
   equal(list[0].name, "コート", "名前");
   equal((await createImageBitmap(list[0].photo)).width, 100, "写真の幅");
 });
-
-// ---- 実行 ----
-(async () => {
-  let failed = 0;
-  for (const { title, run } of tests) {
-    const line = document.createElement("li");
-    try {
-      await closeScreen();
-      await clearData(); // 前のテストの服が残らないようにする
-      await openScreen();
-      await run();
-      line.textContent = `○ ${title}`;
-    } catch (error) {
-      failed++;
-      line.className = "ng";
-      line.textContent = `× ${title} → ${error.message}`;
-    }
-    document.getElementById("results").append(line);
-  }
-  await closeScreen();
-  await clearData();
-  document.getElementById("summary").textContent =
-    `終了：${tests.length}件中 ${tests.length - failed}件 ○、${failed}件 ×`;
-})();
+}
