@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>服の記録</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>服の登録</h1>
+
+    <form id="clothes-form" novalidate>
+      <!-- 写真：Android でカメラと「選ぶ」を確実に分けるため、入力欄を2つ置く -->
+      <section class="photo-area" aria-label="服の写真">
+        <img id="photo-preview" alt="登録する服の写真" hidden>
+        <p id="photo-empty">写真はなくても登録できます</p>
+        <div class="photo-buttons">
+          <label class="button-sub">写真を撮る
+            <input type="file" id="photo-camera" accept="image/*" capture="environment">
+          </label>
+          <label class="button-sub">写真を選ぶ
+            <input type="file" id="photo-file" accept="image/*">
+          </label>
+          <button type="button" class="button-sub" id="photo-remove" hidden>写真を外す</button>
+        </div>
+        <p class="error" id="photo-error" role="alert"></p>
+      </section>
+
+      <div class="field">
+        <label for="name">名前 <span class="required">必須</span></label>
+        <input type="text" id="name" autocomplete="off" placeholder="例：白のオーバーシャツ" aria-describedby="name-error">
+        <p class="error" id="name-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="type">種類 <span class="required">必須</span></label>
+        <select id="type" aria-describedby="type-error">
+          <option value="">選んでください</option>
+          <option>トップス</option>
+          <option>ボトムス</option>
+          <option>アウター</option>
+          <option>靴</option>
+        </select>
+        <p class="error" id="type-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="brand">ブランド</label>
+        <input type="text" id="brand" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="size">サイズ</label>
+        <input type="text" id="size" autocomplete="off" placeholder="例：M、24.5cm">
+      </div>
+
+      <div class="field">
+        <label for="color">色</label>
+        <input type="text" id="color" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="season">季節</label>
+        <input type="text" id="season" autocomplete="off" placeholder="例：春・秋">
+      </div>
+
+      <p class="warning" id="duplicate-warning" role="status"></p>
+      <button type="submit" class="button-main" id="save">保存</button>
+      <p class="message" id="message" role="status"></p>
+    </form>
+  </main>
+
+  <script src="js/rules.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/photo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

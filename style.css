@@ -1,0 +1,112 @@
+* { box-sizing: border-box; }
+
+/* display を指定した要素でも hidden で必ず隠れるようにする */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: #f6f5f2;
+  color: #2b2b2b;
+  font-family: system-ui, "Noto Sans JP", sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+
+h1 { margin: 0 0 16px; font-size: 1.4rem; }
+
+.field { margin-bottom: 16px; }
+.field label { display: block; margin-bottom: 4px; font-weight: 600; }
+.required { color: #b3261e; font-size: 0.8rem; }
+
+/* 文字を16px以上にして、スマホで読みやすく・押しやすくする */
+input[type="text"], select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #8a8780;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+[aria-invalid="true"] { border: 2px solid #b3261e !important; }
+
+.photo-area {
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+#photo-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+}
+
+#photo-empty { margin: 0 0 12px; color: #5f5c56; }
+.photo-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* 入力欄そのものは見せず、まわりの label をボタンとして使う */
+.photo-buttons input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.button-sub {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid #35524a;
+  border-radius: 8px;
+  background: #fff;
+  color: #35524a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button-main {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 8px;
+  background: #35524a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-main:disabled { opacity: 0.6; }
+
+input:focus-visible, select:focus-visible, button:focus-visible, label:focus-within.button-sub {
+  outline: 3px solid #e0a030;
+  outline-offset: 2px;
+}
+
+.error, .warning, .message { margin: 4px 0 0; }
+.error { color: #b3261e; }
+.error:empty, .warning:empty, .message:empty { display: none; }
+
+.warning {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff1cc;
+  color: #5c4300;
+}
+
+.message { margin-top: 12px; text-align: center; font-weight: 600; }
