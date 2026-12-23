@@ -82,8 +82,9 @@ test("名前と種類を入れて保存すると「保存しました」と出�
   await saveAndWait();
   equal(text("message"), "保存しました", "メッセージ");
   // 高さ600pxの短い画面でも、メッセージが画面の中に見えている
+  // （画面の倍率で端数が出るので、1px未満のずれは許す）
   const place = el("message").getBoundingClientRect();
-  equal(place.top >= 0 && place.bottom <= frame.clientHeight, true, "メッセージが見える");
+  equal(place.top > -1 && place.bottom < frame.clientHeight + 1, true, "メッセージが見える");
   const list = await savedClothes();
   equal(list.length, 1, "保存した数");
   equal(list[0].name, "白のオーバーシャツ", "名前");
